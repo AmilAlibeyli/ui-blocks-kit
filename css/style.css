@@ -1,0 +1,377 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    width: min(var(--container), 92%);
+    margin-inline: auto;
+}
+
+.block {
+    padding: 80px 0;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.btn--primary {
+    background: var(--accent);
+    color: #0f172a;
+}
+
+.btn--primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn--ghost:hover {
+    background: var(--surface-hover);
+}
+
+.btn--full {
+    width: 100%;
+    margin-top: auto;
+}
+
+/* BLOCK 1: Hero */
+.hero {
+    text-align: center;
+    padding: 100px 0 80px;
+}
+
+.hero__inner {
+    max-width: 720px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero__title {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero__subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.hero__actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* BLOCK 2: Pricing */
+.section-head {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-head h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 10px;
+}
+
+.section-head p {
+    color: var(--text-muted);
+}
+
+.billing-toggle {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    margin-top: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.toggle-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.toggle-btn.is-active {
+    background: var(--accent);
+    color: #0f172a;
+}
+
+.save-tag {
+    font-size: 0.75rem;
+    opacity: 0.85;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.price-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.price-card.is-featured {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.featured-pill {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--accent);
+    color: #0f172a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.price-card__desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.price-card__amount {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    margin: 8px 0;
+}
+
+.currency {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+}
+
+.price-value {
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+
+.period {
+    color: var(--text-muted);
+}
+
+.feature-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex: 1;
+    align-content: start;
+}
+
+.feature-list li::before {
+    content: "✓ ";
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* BLOCK 3: Testimonials */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.quote-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.quote-card__text {
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.quote-card__author {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.quote-card__author span {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+/* BLOCK 4: FAQ Accordion */
+.faq-wrap {
+    max-width: 780px;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+}
+
+.faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.faq-trigger {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq-trigger:hover {
+    background: var(--surface-hover);
+}
+
+.faq-icon {
+    color: var(--accent);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.faq-item.is-open .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+
+.faq-panel p {
+    padding: 0 22px 18px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* BLOCK 5: CTA / Contact */
+.cta-box {
+    background: linear-gradient(135deg, var(--surface), var(--surface-hover));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 44px 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: center;
+    gap: 28px;
+    box-shadow: var(--shadow);
+}
+
+.cta-box__copy h2 {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin-bottom: 8px;
+}
+
+.cta-box__copy p {
+    color: var(--text-muted);
+}
+
+.cta-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cta-input {
+    flex: 1 1 210px;
+    min-width: 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.98rem;
+}
+
+.cta-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.cta-status {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+    color: var(--accent);
+    min-height: 1.2em;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
