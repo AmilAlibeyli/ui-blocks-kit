@@ -4,220 +4,23 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="Five responsive HTML, CSS and JavaScript UI blocks for modern websites." />
+
     <title>UI Blocks Kit — Live Demo</title>
+
     <link rel="stylesheet" href="css/variable.css" />
     <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
 
-    <!-- BLOCK 1: HERO -->
-    <section class="block hero">
-        <div class="container hero__inner">
-            <span class="badge">Vanilla HTML / CSS / JS</span>
-            <h1 class="hero__title">Ship interfaces faster with clean, ready-to-use blocks</h1>
-            <p class="hero__subtitle">
-                Five responsive UI blocks built without frameworks, powered by CSS
-                variables and lightweight JavaScript.
-            </p>
-            <div class="hero__actions">
-                <a href="#pricing" class="btn btn--primary">View pricing</a>
-                <a href="#faq" class="btn btn--ghost">How it works</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- BLOCK 2: PRICING CARDS (Monthly / Yearly toggle) -->
-    <section class="block" id="pricing">
-        <div class="container">
-            <div class="section-head">
-                <h2>Simple, transparent pricing</h2>
-                <p>Pick a license tier that fits your workflow and start immediately.</p>
-
-                <div class="billing-toggle" role="group" aria-label="Billing cycle">
-                    <button class="toggle-btn is-active" data-billing="monthly">Monthly</button>
-                    <button class="toggle-btn" data-billing="yearly">
-                        Yearly <span class="save-tag">-20%</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="pricing-grid">
-                <!-- Starter -->
-                <article class="card price-card">
-                    <h3>Starter</h3>
-                    <p class="price-card__desc">Best for solo makers and side projects.</p>
-                    <div class="price-card__amount">
-                        <span class="currency">$</span>
-                        <span class="price-value" data-monthly="9" data-yearly="7">9</span>
-                        <span class="period">/mo</span>
-                    </div>
-                    <ul class="feature-list">
-                        <li>5 production-ready UI blocks</li>
-                        <li>Customizable variables.css</li>
-                        <li>Single-project license</li>
-                    </ul>
-                    <a href="#" class="btn btn--ghost btn--full">Select Starter</a>
-                </article>
-
-                <!-- Pro -->
-                <article class="card price-card is-featured">
-                    <span class="featured-pill">Most popular</span>
-                    <h3>Pro</h3>
-                    <p class="price-card__desc">Built for freelancers and client work.</p>
-                    <div class="price-card__amount">
-                        <span class="currency">$</span>
-                        <span class="price-value" data-monthly="19" data-yearly="15">19</span>
-                        <span class="period">/mo</span>
-                    </div>
-                    <ul class="feature-list">
-                        <li>All 5 blocks + future updates</li>
-                        <li>Theme-ready CSS custom properties</li>
-                        <li>Unlimited client projects</li>
-                    </ul>
-                    <a href="#" class="btn btn--primary btn--full">Get Pro</a>
-                </article>
-
-                <!-- Team -->
-                <article class="card price-card">
-                    <h3>Team</h3>
-                    <p class="price-card__desc">For small product and agency teams.</p>
-                    <div class="price-card__amount">
-                        <span class="currency">$</span>
-                        <span class="price-value" data-monthly="39" data-yearly="31">39</span>
-                        <span class="period">/mo</span>
-                    </div>
-                    <ul class="feature-list">
-                        <li>Everything in Pro</li>
-                        <li>Seats for up to 5 team members</li>
-                        <li>Priority email support</li>
-                    </ul>
-                    <a href="#" class="btn btn--ghost btn--full">Contact sales</a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- BLOCK 3: TESTIMONIAL GRID -->
-    <section class="block" id="testimonials">
-        <div class="container">
-            <div class="section-head">
-                <h2>Trusted by builders</h2>
-                <p>Feedback from developers and designers shipping with modular blocks.</p>
-            </div>
-
-            <div class="testimonials-grid">
-                <article class="card quote-card">
-                    <p class="quote-card__text">
-                        "Instead of rebuilding pricing toggles from scratch, I dropped this
-                        block in and had a client preview ready the same afternoon."
-                    </p>
-                    <div class="quote-card__author">
-                        <strong>David Miller</strong>
-                        <span>Front-end Engineer</span>
-                    </div>
-                </article>
-
-                <article class="card quote-card">
-                    <p class="quote-card__text">
-                        "Changing accent colors and radii inside variables.css took two
-                        minutes. Zero bloat to untangle."
-                    </p>
-                    <div class="quote-card__author">
-                        <strong>Hannah Brooks</strong>
-                        <span>Product Designer</span>
-                    </div>
-                </article>
-
-                <article class="card quote-card">
-                    <p class="quote-card__text">
-                        "Practical, responsive out of the box, and easy to hand off to
-                        junior devs on landing page sprints."
-                    </p>
-                    <div class="quote-card__author">
-                        <strong>Daniel Park</strong>
-                        <span>Studio Founder</span>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- BLOCK 4: FAQ ACCORDION -->
-    <section class="block" id="faq">
-        <div class="container faq-wrap">
-            <div class="section-head">
-                <h2>Frequently asked questions</h2>
-                <p>Licensing, integration, and customization basics.</p>
-            </div>
-
-            <div class="faq-list">
-                <div class="faq-item">
-                    <button class="faq-trigger" aria-expanded="false">
-                        <span>What files are included in the download?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-panel">
-                        <p>
-                            You get a demo index.html, variables.css, styles.css, script.js,
-                            and a short README.md setup guide.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-trigger" aria-expanded="false">
-                        <span>Can I adapt these blocks for React, Vue, or WordPress?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-panel">
-                        <p>
-                            Yes. The markup and CSS tokens port cleanly into components, and
-                            interactive states can be wired to your framework of choice.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <button class="faq-trigger" aria-expanded="false">
-                        <span>Can I use this kit on client websites?</span>
-                        <span class="faq-icon" aria-hidden="true">+</span>
-                    </button>
-                    <div class="faq-panel">
-                        <p>
-                            Pro and Team licenses cover commercial and client deliverables.
-                            Reselling or redistributing the kit itself as a competing template
-                            is not permitted.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- BLOCK 5: CONTACT / CTA -->
-    <section class="block" id="contact">
-        <div class="container">
-            <div class="cta-box">
-                <div class="cta-box__copy">
-                    <h2>Start your next build today</h2>
-                    <p>
-                        Need custom blocks or have a licensing question? Leave your email
-                        and we will follow up.
-                    </p>
-                </div>
-
-                <form class="cta-form" id="ctaForm">
-                    <label class="sr-only" for="ctaEmail">Email address</label>
-                    <input id="ctaEmail" type="email" required placeholder="you@domain.com" class="cta-input" />
-                    <button type="submit" class="btn btn--primary">Send inquiry</button>
-                    <p class="cta-status" id="ctaStatus" role="status" aria-live="polite"></p>
-                </form>
-            </div>
-        </div>
-    </section>
+    <main id="blocks-container">
+        <!-- HTML blocks will be loaded here by JavaScript -->
+    </main>
 
     <script src="js/script.js"></script>
+
 </body>
 
 </html>

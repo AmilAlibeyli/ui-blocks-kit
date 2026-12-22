@@ -1,9 +1,17 @@
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -13,27 +21,65 @@ body {
     line-height: 1.6;
 }
 
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
 .container {
     width: min(var(--container), 92%);
     margin-inline: auto;
 }
 
 .block {
-    padding: 80px 0;
+    padding-block: var(--section-spacing);
 }
 
-/* Buttons */
+/* Keyboard accessibility */
+
+:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 12px 22px;
+    border: 1px solid transparent;
     border-radius: var(--radius-sm);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.2s ease;
-    border: 1px solid transparent;
+    transition: background var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
 }
 
 .btn--primary {
@@ -60,7 +106,11 @@ body {
     margin-top: auto;
 }
 
-/* BLOCK 1: Hero */
+
+/* ========================================
+   BLOCK 1: HERO
+======================================== */
+
 .hero {
     text-align: center;
     padding: 100px 0 80px;
@@ -73,7 +123,7 @@ body {
 .badge {
     display: inline-block;
     padding: 6px 14px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: var(--accent-soft);
     color: var(--accent);
     font-size: 0.85rem;
@@ -100,7 +150,11 @@ body {
     flex-wrap: wrap;
 }
 
-/* BLOCK 2: Pricing */
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
 .section-head {
     text-align: center;
     margin-bottom: 42px;
@@ -114,6 +168,11 @@ body {
 .section-head p {
     color: var(--text-muted);
 }
+
+
+/* ========================================
+   BLOCK 2: PRICING
+======================================== */
 
 .billing-toggle {
     display: inline-flex;
@@ -133,6 +192,8 @@ body {
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
+    transition: background var(--transition-fast),
+        color var(--transition-fast);
 }
 
 .toggle-btn.is-active {
@@ -156,7 +217,7 @@ body {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 30px;
+    padding: var(--card-padding);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -176,7 +237,7 @@ body {
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
 }
 
 .price-card__desc {
@@ -222,7 +283,11 @@ body {
     font-weight: 700;
 }
 
-/* BLOCK 3: Testimonials */
+
+/* ========================================
+   BLOCK 3: TESTIMONIALS
+======================================== */
+
 .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -233,7 +298,7 @@ body {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 28px;
+    padding: var(--card-padding);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -256,7 +321,11 @@ body {
     font-size: 0.88rem;
 }
 
-/* BLOCK 4: FAQ Accordion */
+
+/* ========================================
+   BLOCK 4: FAQ ACCORDION
+======================================== */
+
 .faq-wrap {
     max-width: 780px;
 }
@@ -287,6 +356,7 @@ body {
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
+    transition: background var(--transition-fast);
 }
 
 .faq-trigger:hover {
@@ -297,7 +367,8 @@ body {
     color: var(--accent);
     font-size: 1.3rem;
     line-height: 1;
-    transition: transform 0.2s ease;
+    transition: transform var(--transition-normal);
+    flex-shrink: 0;
 }
 
 .faq-item.is-open .faq-icon {
@@ -307,7 +378,7 @@ body {
 .faq-panel {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.25s ease;
+    transition: max-height var(--transition-normal);
 }
 
 .faq-panel p {
@@ -316,14 +387,18 @@ body {
     font-size: 0.95rem;
 }
 
-/* BLOCK 5: CTA / Contact */
+
+/* ========================================
+   BLOCK 5: CTA / CONTACT
+======================================== */
+
 .cta-box {
     background: linear-gradient(135deg, var(--surface), var(--surface-hover));
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 44px 36px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     align-items: center;
     gap: 28px;
     box-shadow: var(--shadow);
@@ -355,9 +430,14 @@ body {
     font-size: 0.98rem;
 }
 
-.cta-input:focus {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
+.cta-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+.cta-input:focus-visible {
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
 }
 
 .cta-status {
@@ -367,11 +447,120 @@ body {
     min-height: 1.2em;
 }
 
+
+/* ========================================
+   ACCESSIBILITY UTILITIES
+======================================== */
+
 .sr-only {
     position: absolute;
     width: 1px;
     height: 1px;
+    padding: 0;
+    margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+    border: 0;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .block {
+        padding-block: 60px;
+    }
+
+    .hero {
+        padding: 80px 0 60px;
+    }
+
+    .section-head {
+        margin-bottom: 32px;
+    }
+
+    .pricing-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price-card {
+        padding: 26px;
+    }
+
+    .cta-box {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .block {
+        padding-block: 48px;
+    }
+
+    .hero {
+        padding: 64px 0 48px;
+    }
+
+    .hero__title {
+        font-size: clamp(1.9rem, 8vw, 2.4rem);
+    }
+
+    .hero__subtitle {
+        font-size: 1rem;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+    }
+
+    .billing-toggle {
+        width: 100%;
+    }
+
+    .toggle-btn {
+        flex: 1;
+        padding-inline: 10px;
+    }
+
+    .price-card {
+        padding: 24px 20px;
+    }
+
+    .quote-card {
+        padding: 24px 20px;
+    }
+
+    .faq-trigger {
+        padding: 16px;
+        font-size: 0.95rem;
+    }
+
+    .faq-panel p {
+        padding: 0 16px 16px;
+    }
+
+    .cta-box {
+        padding: 28px 20px;
+    }
+
+    .cta-form {
+        flex-direction: column;
+    }
+
+    .cta-input {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .cta-form .btn {
+        width: 100%;
+    }
 }
