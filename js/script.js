@@ -79,6 +79,10 @@ function initializePricing() {
         }
     });
 
+    document.querySelectorAll(".period").forEach((period) => {
+        period.textContent = "/mo";
+    });
+
     toggleButtons.forEach((button) => {
         button.addEventListener("click", () => {
             const mode = button.dataset.billing;
@@ -98,6 +102,10 @@ function initializePricing() {
                 if (newPrice !== undefined) {
                     price.textContent = newPrice;
                 }
+            });
+
+            document.querySelectorAll(".period").forEach((period) => {
+                period.textContent = mode === "yearly" ? "/year" : "/mo";
             });
         });
     });
